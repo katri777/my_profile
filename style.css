@@ -188,20 +188,24 @@ body {
     font-size: 1.2rem;
 }
 
-/* Карточки услуг */
+/* Карточки услуг - ВЕРТИКАЛЬНЫЕ */
 .services-grid {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;  /* Вертикальное расположение */
+    align-items: center;
     gap: 30px;
-    justify-content: center;
+    width: 100%;
+    max-width: 500px;  /* Ограничиваем ширину для лучшей читаемости */
+    margin: 0 auto;  /* Центрируем на странице */
+    padding: 0 15px;  /* Отступы по бокам на мобильных */
 }
 
 .service-card {
     background: white;
     border-radius: 28px;
     padding: 40px 30px;
-    flex: 1 1 280px;
-    max-width: 340px;
+    width: 100%;  /* Занимает всю доступную ширину */
+    max-width: 450px;  /* Но не больше 450px */
     text-align: center;
     box-shadow: 0 10px 30px rgba(0,0,0,0.02);
     transition: all 0.3s;
@@ -230,6 +234,7 @@ body {
 .service-card p {
     color: #6f6f6f;
     margin-bottom: 24px;
+    line-height: 1.6;  /* Улучшаем читаемость */
 }
 
 .tag {
@@ -362,6 +367,22 @@ body {
     font-size: 4rem;
     box-shadow: 0 25px 40px rgba(183, 169, 161, 0.3);
     flex-shrink: 0;
+    overflow: hidden; /* Важно: чтобы фото не выходило за круг */
+    position: relative;
+}
+
+/* Стили для вашего фото в разделе "О себе" */
+.about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Фото красиво вписывается в круг */
+    display: block;
+    transition: transform 0.3s ease; /* Плавное увеличение при наведении */
+}
+
+/* Эффект при наведении на фото */
+.about-photo:hover img {
+    transform: scale(1.05); /* Легкое увеличение фото при наведении */
 }
 
 .about-text {
